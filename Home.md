@@ -15,3 +15,16 @@ The following business benefits are expected to be realized from the TSD framewo
 * Solution providers have an easy way to access content and show that it has been brand-authorized.
 
 The Trusted Source of Data framework is based upon an architecture having the following relationships between networked computer systems:
+
+[[images/TSD_Framework.png]]
+
+This architecture includes the following components:
+* Internet Application (one or more): An application or service that is available to consumers via an Internet-based platform (desktop or mobile), and which queries a Data Aggregator to obtain product information
+* Data Aggregator (one or more): A service that gathers or maintains data regarding products, and makes this data available to Internet Applications. Each Data Aggregator is not expected to have data for all products, but instead interacts with peer Data Aggregators as necessary to create a federated system.
+* Global Index (one): A service that a Data Aggregator uses to identify peer Data Aggregators who have data about a given product, in the case where the first Data Aggregator does not itself have data about that product. Logically, there is one Global Index that serves all aggregators in the TSD framework; physically, this may be implemented by multiple services that are federated. 
+* Data Pool (one or more): A data pool in the GS1 Global Data Synchronization Network. A Data Pool is the primary source of data that a Data Aggregator draws from.
+
+The implementation of any given component is out of scope for this standard. This standard only defines the interfaces to which certain components must conform in order to participate in the TSD framework. The scope of this standard is to define the following interfaces:
+* Aggregator-Aggregator Query Interface (AAQI): The interface through which one Data Aggregator queries another for data about a specified product (or products).
+* Aggregator-Index Query Interface (AIQI): The interface through which a Data Aggregator queries the Global Index to obtain references to other Data Aggregators who may have data about a specified product (or products).
+* Aggregator-Index Maintenance Interface (AIMI): The interface through which a Data Aggregator interacts with the Global Index to add, change, correct, or delete index entries that reference the Data Aggregator.
