@@ -98,3 +98,10 @@ Data Aggregators should establish trust with peer Data Aggregators for AAQI. The
 Data query is made using query URL with parameters, GTIN and Target Market.
 
 Ex) `http://54.64.55.43:8080/DataAggregator/v1/ProductData/gtin/08801111051439?targetMarket=840`
+
+### Register Data
+
+Data registration is made through two ways.
+ * To use web UI filling XML contents
+ * HTTP POST including XML file.
+
