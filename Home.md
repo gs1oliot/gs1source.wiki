@@ -103,5 +103,6 @@ Ex) `http://54.64.55.43:8080/DataAggregator/v1/ProductData/gtin/08801111051439?t
 
 Data registration is made through two ways.
  * To use web UI filling XML contents
- * HTTP POST including XML file.
-
+[[images/register_UI.PNG]]
+ * HTTP POST including XML file.                
+[[images/http_post.png]]
