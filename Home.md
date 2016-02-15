@@ -15,4 +15,3 @@ The following business benefits are expected to be realized from the TSD framewo
 * Solution providers have an easy way to access content and show that it has been brand-authorized.
 
 The Trusted Source of Data framework is based upon an architecture having the following relationships between networked computer systems:
-![](/images/TSD Framework.png)
