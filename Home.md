@@ -28,3 +28,53 @@ The implementation of any given component is out of scope for this standard. Thi
 * Aggregator-Aggregator Query Interface (AAQI): The interface through which one Data Aggregator queries another for data about a specified product (or products).
 * Aggregator-Index Query Interface (AIQI): The interface through which a Data Aggregator queries the Global Index to obtain references to other Data Aggregators who may have data about a specified product (or products).
 * Aggregator-Index Maintenance Interface (AIMI): The interface through which a Data Aggregator interacts with the Global Index to add, change, correct, or delete index entries that reference the Data Aggregator.
+
+### Implementation
+GS1 Source Data Aggregator is implemented based on MongoDB. The architecture is in below:
+[[images/DataAggregator_v2_1.png]]
+
+## User Guide
+1. Server Installation
+Prerequisites
+ * JVM
+ * Tomcat
+ * MongoDB
+Steps
+ * Download Data Aggregator web archive file (.war) and keystore file (.keystore)
+ * Copy Data Aggregator web archive file (.war) to Tomcat directory ‘webapps’
+ * Modify server.xml file in Tomcat directory ‘conf’
+   * 8443 port connection configure
+    * Copy below text to 8443 port connection configuration and set keystoreFile (file route)
+     * `<Connector port="8443" protocol="HTTP/1.1" SSLEnabled="true" maxThreads="150" scheme="https" secure="true"                keystoreFile="/var/lib/tomcat7/.keystore" keystorePass="changeit"                clientAuth="false" sslProtocol="TLS" ciphers="TLS_RSA_WITH_AES_128_CBC_SHA" />`
+ * Start Tomcat
+
+2. Configure Data Aggregator Properties
+Modify /WEB-INF/classes/aggregator.properties file
+ * AAQI
+   * clientGLN (Global Location Number) of Data Aggregator
+ * AIQI
+   * ONS Query IP address
+ * AIMI
+   * ONS Update IP address
+   * ONS Login information (username and password)
+ * MongoDB Configuration
+   * DB name
+    * IP address and port number
+ * Data Aggregator URL
+ * TLS Connection
+   * Keystore file route and password
+ * Current Data Version
+
+3.	Establish Trust with peer Data Aggregators (for AAQI)
+ * K_A->B: The symmetric key that Data Aggregator A uses to authenticate its identity to Data Aggregator B in the request and vice versa in the response. (client A -> server B)
+ * Data Aggregator A and Data Aggregator B have to maintain K_A->B.
+ * Client Data Aggregator finds symmetric key using service URL of server Data Aggregator.
+ * Server Data Aggregator finds symmetric key using client GLN of client Data Aggregator.
+ * Data Aggregator A should have K_A->B as ClientKeyType in collection ‘clientKeys’.
+[[images/clientKeys.png]]
+ * Data Aggregator B should have K_A->B as ServerKeyType in collection ‘serverKeys’.
+[[images/serverKeys.png]]
+
+4.	Query Data
+Data query is made using query URL.
+Ex) `http://54.64.55.43:8080/DataAggregator/v1/ProductData/gtin/08801111051439?targetMarket=840`
