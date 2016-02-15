@@ -1,4 +1,16 @@
 # GS1 Source Data Aggregator
+========================================
+Table of Contents
+--------
+ * [Introduction](#introduction)
+   * [GS1 Source Standard](#gs1-source-standard)
+   * [Implementation](#implementation)
+ * [User Guide](#user-guide)
+   * [Server Installation](#server-installation)
+   * [Configure Data Aggregator Properties](#configure-data-aggregator-properties)
+   * [Establish Trust with peer Data Aggregators](#establish-trust-with-peer-data-aggregators)
+   * [Query Data](#query-data)
+
 ## Introduction
 ### GS1 Source Standard
 The aim of the GS1 Business-to-Consumer Trusted Source of Data (TSD) framework is to support the communication of authentic and accurate product data by brand owners to consumers/shoppers, retailers, internet applications, and government using internet and mobile devices. The vision of the TSD framework is that:
@@ -69,7 +81,9 @@ Modify /WEB-INF/classes/aggregator.properties file.
    * Keystore file route and password
  * Current Data Version
 
-### Establish Trust with peer Data Aggregators (for AAQI)
+### Establish Trust with peer Data Aggregators
+
+Data Aggregators should establish trust with peer Data Aggregators for AAQI. They use symmetric key exchange.
  * K_A->B: The symmetric key that Data Aggregator A uses to authenticate its identity to Data Aggregator B in the request and vice versa in the response. (client A -> server B)
  * Data Aggregator A and Data Aggregator B have to maintain K_A->B.
  * Client Data Aggregator finds symmetric key using service URL of server Data Aggregator.
