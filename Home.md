@@ -19,15 +19,15 @@ The Trusted Source of Data framework is based upon an architecture having the fo
 [[images/TSD_Framework.png]]
 
 This architecture includes the following components:
-* Internet Application (one or more): An application or service that is available to consumers via an Internet-based platform (desktop or mobile), and which queries a Data Aggregator to obtain product information
-* Data Aggregator (one or more): A service that gathers or maintains data regarding products, and makes this data available to Internet Applications. Each Data Aggregator is not expected to have data for all products, but instead interacts with peer Data Aggregators as necessary to create a federated system.
-* Global Index (one): A service that a Data Aggregator uses to identify peer Data Aggregators who have data about a given product, in the case where the first Data Aggregator does not itself have data about that product. Logically, there is one Global Index that serves all aggregators in the TSD framework; physically, this may be implemented by multiple services that are federated. 
-* Data Pool (one or more): A data pool in the GS1 Global Data Synchronization Network. A Data Pool is the primary source of data that a Data Aggregator draws from.
+* **_Internet Application (one or more)_**: An application or service that is available to consumers via an Internet-based platform (desktop or mobile), and which queries a Data Aggregator to obtain product information
+* **_Data Aggregator (one or more)_**: A service that gathers or maintains data regarding products, and makes this data available to Internet Applications. Each Data Aggregator is not expected to have data for all products, but instead interacts with peer Data Aggregators as necessary to create a federated system.
+* **_Global Index (one)_**: A service that a Data Aggregator uses to identify peer Data Aggregators who have data about a given product, in the case where the first Data Aggregator does not itself have data about that product. Logically, there is one Global Index that serves all aggregators in the TSD framework; physically, this may be implemented by multiple services that are federated. 
+* **_Data Pool (one or more)_**: A data pool in the GS1 Global Data Synchronization Network. A Data Pool is the primary source of data that a Data Aggregator draws from.
 
 The implementation of any given component is out of scope for this standard. This standard only defines the interfaces to which certain components must conform in order to participate in the TSD framework. The scope of this standard is to define the following interfaces:
-* Aggregator-Aggregator Query Interface (AAQI): The interface through which one Data Aggregator queries another for data about a specified product (or products).
-* Aggregator-Index Query Interface (AIQI): The interface through which a Data Aggregator queries the Global Index to obtain references to other Data Aggregators who may have data about a specified product (or products).
-* Aggregator-Index Maintenance Interface (AIMI): The interface through which a Data Aggregator interacts with the Global Index to add, change, correct, or delete index entries that reference the Data Aggregator.
+* **_Aggregator-Aggregator Query Interface (AAQI)_**: The interface through which one Data Aggregator queries another for data about a specified product (or products).
+* **_Aggregator-Index Query Interface (AIQI)_**: The interface through which a Data Aggregator queries the Global Index to obtain references to other Data Aggregators who may have data about a specified product (or products).
+* **_Aggregator-Index Maintenance Interface (AIMI)_**: The interface through which a Data Aggregator interacts with the Global Index to add, change, correct, or delete index entries that reference the Data Aggregator.
 
 ### Implementation
 GS1 Source Data Aggregator is implemented based on MongoDB. The architecture is in below:
@@ -80,6 +80,6 @@ Modify /WEB-INF/classes/aggregator.properties file.
 
 ### Query Data
 
-Data query is made using query URL.
+Data query is made using query URL with parameters, GTIN and Target Market.
 
 Ex) `http://54.64.55.43:8080/DataAggregator/v1/ProductData/gtin/08801111051439?targetMarket=840`
