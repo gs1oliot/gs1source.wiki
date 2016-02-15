@@ -48,6 +48,7 @@ GS1 Source Data Aggregator is implemented based on MongoDB. The architecture is 
    * 8443 port connection configure
     * Copy below text to 8443 port connection configuration and set keystoreFile (file route)
     * `<Connector port="8443" protocol="HTTP/1.1" SSLEnabled="true" maxThreads="150" scheme="https" secure="true"                keystoreFile="/var/lib/tomcat7/.keystore" keystorePass="changeit"                clientAuth="false" sslProtocol="TLS" ciphers="TLS_RSA_WITH_AES_128_CBC_SHA" />`
+[[images/conf_server.PNG]]
  * Start Tomcat
 
 ### Configure Data Aggregator Properties
