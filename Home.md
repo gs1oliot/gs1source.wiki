@@ -44,7 +44,7 @@ _**references:**_
 
 ### Implementation
 GS1 Source Data Aggregator is implemented based on MongoDB. The architecture is in below:
-[[images/DataAggregator_v2_1.png]]
+[[images/DataAggregator_v2_3.png]]
 
 ## User Guide
 ### Server Installation
